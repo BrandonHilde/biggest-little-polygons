@@ -12,9 +12,11 @@ coefficients.
 | 10 | 0.74913734587783027062… | 152 | 146 digits | Hurst, 2025 |
 | **12** | **0.76072987344879621517…** | **526** | 587 digits | **this repository** |
 | **14** | **0.76753101112075220295…** | **1762** | 2,226 digits | **this repository** |
+| **16** | 0.77186132198057087157… | **5806** | polynomial not computed | degree only: **this repository** |
 
 The polynomials are in `area6.txt`, `area8.txt`, `area10.txt`, `area12.txt` and `area14.txt`: one
-coefficient per line, constant term first.
+coefficient per line, constant term first. `area12_digits.txt` and `area14_digits.txt` give the two
+new areas to 1,000 decimal places.
 
 ## What is new and what is not
 
@@ -22,7 +24,7 @@ The rows for 6, 8 and 10 sides reproduce published results. They are here as a t
 the 6-sided polynomial is Graham's, and the 10-sided one equals, coefficient for coefficient, the
 polynomial in OEIS entry A383173.
 
-The rows for 12 and 14 sides are, as far as I could find on 3 December 2026, not in the literature.
+The rows for 12, 14 and 16 sides are, as far as I could find on 3 December 2026, not in the literature.
 MathWorld's table (updated 2 December 2026) stops at 10 sides, the OEIS has no entry for the digits
 of the 12-sided area, and the papers I found give these areas only as decimals.
 
@@ -33,11 +35,17 @@ algebraic number of degree 526. It is the polynomial's only real root between 0.
 **Statement for 14 sides.** The area 0.767531011120752202950024971116108083629…
 is a root of the polynomial in `area14.txt`, which is irreducible of degree 1762.
 
+**Statement for 16 sides.** The area is an algebraic number of degree 5806. Its polynomial was not
+computed (one prime takes 11 minutes and 3 GB here, and about a thousand would be needed). The
+degree comes from `degree_modp.py`: the equations have 5806 solutions modulo each of four primes, and
+the ways the polynomial splits modulo those primes (1073741789, 998244353, 754974721, 469762049)
+leave no possible degree for a factor other than 0 and 5806.
+
 ## What the statement rests on
 
 - **The shape of the best polygon.** Foster and Szabó (2007) proved that in a best small n-gon with
   n even, the pairs of corners at distance exactly 1 form a cycle through n − 1 corners plus one
-  extra pair. The equations here also assume the polygon is mirror-symmetric. For 12 and 14 sides
+  extra pair. The equations here also assume the polygon is mirror-symmetric. For 12, 14 and 16 sides
   that rests on Trela's preprint (arXiv 2608.15666, August 2026), which proves the best polygon is
   unique and therefore symmetric. Without that preprint, the statement is about the best
   mirror-symmetric polygon with that pattern of unit distances.
