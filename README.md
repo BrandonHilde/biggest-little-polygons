@@ -53,7 +53,7 @@ leave no possible degree for a factor other than 0 and 5806.
   unknowns except the area from the equations that a best polygon must satisfy.
 - **Why this root.** The best area must be a root of the polynomial. It cannot be below the area of
   the polygon found here. It cannot exceed the area of the regular polygon with one more side
-  (0.76632 for 13 sides, 0.77105 for 15), because a polygon with n corners is a degenerate polygon
+  (0.76631 for 13 sides, 0.77106 for 15), because a polygon with n corners is a degenerate polygon
   with n + 1 corners and the regular one is best for odd numbers of sides (Reinhardt, 1922). Only
   one real root lies in that range. For 14 sides this sharper bound is needed: the polynomial has
   another real root at 0.77424, below the cruder bound π/4 = 0.78540.
@@ -66,7 +66,7 @@ leave no possible degree for a factor other than 0 and 5806.
 | Exact sign change across an interval of width 10⁻⁴⁰ around the area | `check_root.py` | yes | yes |
 | The polynomial does not factor | `irreducible.py` | one factor of degree 526 | one factor of degree 1762 |
 | The same elimination redone modulo single primes | `check_modp.py` | agrees for 3 primes | agrees for 2 primes |
-| Real roots | `real_roots_msolve.py` | 78 real roots, one between 0.75 and 1 | 172 real roots, one between 0.7675 and 0.7711 |
+| Real roots | `real_roots_msolve.py` | 78 real roots, one between 0.75 and 1 | 172 real roots, one between 0.7675 and 0.7711 (the regular 15-gon) |
 
 The same scripts give the published degrees 10, 42 and 152 for 6, 8 and 10 sides.
 
