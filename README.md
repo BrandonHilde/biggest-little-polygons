@@ -41,6 +41,16 @@ degree comes from `degree_modp.py`: the equations have 5806 solutions modulo eac
 the ways the polynomial splits modulo those primes (1073741789, 998244353, 754974721, 469762049)
 leave no possible degree for a factor other than 0 and 5806.
 
+**The degrees by a second method.** `count_gen.py` writes the same equations without the area, and
+`count_std.py` counts their solutions from the leading terms of a Gröbner basis modulo one prime
+(`msolve -g 1`). This gives 10, 42, 152, 526, 1762 and 5806 again, far more cheaply: 6 seconds for
+14 sides and 6 minutes (2 GB) for 16. By my estimate 18 sides would need about 24 GB, more than
+this machine has. `newton.py` computes what Newton-polytope theory predicts for equations of this
+shape with generic coefficients: 2^h (2^h − 1) solutions for n = 2h + 2 sides, that is 12, 56, 240,
+992, 4032, 16256. The true degrees are much smaller, so these equations are far from generic. I
+found no formula for the six degrees: none among sums of up to four standard sequences (powers,
+binomial, central trinomial and Motzkin numbers), and no short recurrence.
+
 ## What the statement rests on
 
 - **The shape of the best polygon.** Foster and Szabó (2007) proved that in a best small n-gon with
@@ -118,6 +128,7 @@ msolve -f h5.ms -o h5.out -P 2 -t 4           # about 4 seconds (14 sides: h = 6
 .venv/bin/python real_roots_msolve.py 12
 .venv/bin/python check_modp.py 12 1073741789 998244353 754974721
 .venv/bin/python lean/gen_polygon.py 12    # writes lean/LittlePolygons/Exact12.lean
+.venv/bin/python count_gen.py 6 c6.ms 1073741789 && msolve -f c6.ms -g 1 -t 4 -o c6.gb && .venv/bin/python count_std.py c6.gb   # 1762
 ```
 
 ## The equations
