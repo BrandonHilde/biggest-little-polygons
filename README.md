@@ -1,0 +1,90 @@
+# Exact areas of the biggest little polygons
+
+A polygon is *small* when no two of its corners are more than 1 apart. For each number of sides
+n, which small n-gon has the largest area? For odd n the regular polygon wins. For even n it does
+not, and the best area is an awkward algebraic number: a root of a polynomial with whole-number
+coefficients.
+
+| sides | best area | degree of its polynomial | largest coefficient | exact value first given by |
+|---|---|---|---|---|
+| 6 | 0.67498144293010470368… | 10 | 6 digits | Graham, 1975 |
+| 8 | 0.72686848275162676683… | 42 | 32 digits | Audet, Hansen and Svrtan, 2021 |
+| 10 | 0.74913734587783027062… | 152 | 146 digits | Hurst, 2025 |
+| **12** | **0.76072987344879621517…** | **526** | 587 digits | **this repository** |
+| **14** | **0.76753101112075220295…** | **1762** | 2,226 digits | **this repository** |
+
+The polynomials are in `area6.txt`, `area8.txt`, `area10.txt`, `area12.txt` and `area14.txt`: one
+coefficient per line, constant term first.
+
+## What is new and what is not
+
+The rows for 6, 8 and 10 sides reproduce published results. They are here as a test of the method:
+the 6-sided polynomial is Graham's, and the 10-sided one equals, coefficient for coefficient, the
+polynomial in OEIS entry A383173.
+
+The rows for 12 and 14 sides are, as far as I could find on 3 December 2026, not in the literature.
+MathWorld's table (updated 2 December 2026) stops at 10 sides, the OEIS has no entry for the digits
+of the 12-sided area, and the papers I found give these areas only as decimals.
+
+**Statement for 12 sides.** The area 0.760729873448796215170014472741962403644…
+is a root of the polynomial in `area12.txt`. That polynomial is irreducible, so the area is an
+algebraic number of degree 526. It is the polynomial's only real root between 0.75 and 1.
+
+**Statement for 14 sides.** The area 0.767531011120752202950024971116108083629…
+is a root of the polynomial in `area14.txt`, which is irreducible of degree 1762.
+
+## What the statement rests on
+
+- **The shape of the best polygon.** Foster and Szabó (2007) proved that in a best small n-gon with
+  n even, the pairs of corners at distance exactly 1 form a cycle through n − 1 corners plus one
+  extra pair. The equations here also assume the polygon is mirror-symmetric. For 12 and 14 sides
+  that rests on Trela's preprint (arXiv 2608.15666, August 2026), which proves the best polygon is
+  unique and therefore symmetric. Without that preprint, the statement is about the best
+  mirror-symmetric polygon with that pattern of unit distances.
+- **A computer algebra system.** The polynomial comes from `msolve` 0.11.0, which eliminates all
+  unknowns except the area from the equations that a best polygon must satisfy.
+- **Why this root.** The best area must be a root of the polynomial, cannot be below the area of
+  the polygon found here, and cannot exceed π/4 = 0.785…, the area of a disc of diameter 1. Only one
+  real root lies in that range.
+
+## Checks made
+
+| check | script | 12 sides | 14 sides |
+|---|---|---|---|
+| The optimum, found separately by Newton's method, is a root | `check_root.py` | agrees to 1,761 digits | agrees to 6,624 digits |
+| Exact sign change across an interval of width 10⁻⁴⁰ around the area | `check_root.py` | yes | yes |
+| The polynomial does not factor | `irreducible.py` | one factor of degree 526 | one factor of degree 1762 |
+| The same elimination redone modulo single primes | `check_modp.py` | agrees for 3 primes | still running |
+| Real roots | `real_roots.py` | 78 real roots, one between 0.75 and 1 | still running |
+
+The same scripts give the published degrees 10, 42 and 152 for 6, 8 and 10 sides.
+
+None of this is a formal proof. The polynomial has not been checked by a proof assistant.
+
+## Run it
+
+```
+brew install msolve
+python3 -m venv .venv && .venv/bin/pip install sympy mpmath python-flint scipy numpy
+.venv/bin/python system.py 5 h5.ms            # equations for n = 2*5 + 2 = 12 sides
+msolve -f h5.ms -o h5.out -P 2 -t 4           # about 4 seconds (14 sides: h = 6, about 8 minutes)
+.venv/bin/python extract.py h5.out area12.txt
+.venv/bin/python check_root.py 12
+.venv/bin/python irreducible.py 12
+.venv/bin/python real_roots.py 12
+.venv/bin/python check_modp.py 12 1073741789 998244353 754974721
+```
+
+## The equations
+
+Put corner p₀ at (0, 0) and the last corner q at (0, 1), on the mirror line. With n = 2h + 2 and
+angles 0 < b₀ < … < b₍h−1₎ < π/2, the corners on the cycle are
+
+    p_k = Σ_{j<k} (−1)^j (sin b_j, cos b_j)        for k = 0 … h,
+
+and the rest are mirror images. The cycle closes when Σ_{j<h} (−1)^j sin b_j + (−1)^h / 2 = 0. The
+area is a quadratic expression in the sines and cosines. `system.py` writes down "the area cannot
+be improved by a small change that keeps the cycle closed" as polynomial equations in
+s_j = sin b_j, c_j = cos b_j, one multiplier and the area.
+
+This work was done with an AI assistant (Claude).
