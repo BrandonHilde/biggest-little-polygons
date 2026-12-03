@@ -54,12 +54,45 @@ is a root of the polynomial in `area14.txt`, which is irreducible of degree 1762
 | The optimum, found separately by Newton's method, is a root | `check_root.py` | agrees to 1,761 digits | agrees to 6,624 digits |
 | Exact sign change across an interval of width 10⁻⁴⁰ around the area | `check_root.py` | yes | yes |
 | The polynomial does not factor | `irreducible.py` | one factor of degree 526 | one factor of degree 1762 |
-| The same elimination redone modulo single primes | `check_modp.py` | agrees for 3 primes | still running |
+| The same elimination redone modulo single primes | `check_modp.py` | agrees for 3 primes | agrees for 2 primes |
 | Real roots | `real_roots.py` | 78 real roots, one between 0.75 and 1 | still running |
 
 The same scripts give the published degrees 10, 42 and 152 for 6, 8 and 10 sides.
 
-None of this is a formal proof. The polynomial has not been checked by a proof assistant.
+## Checked in Lean
+
+The folder `lean/` holds Lean 4 proofs (with Mathlib) of the part that can be checked completely:
+that a polygon with the stated exact area exists. For 12 sides:
+
+```lean
+theorem small_12 :
+    ∃ x : ℝ, 0.760729873448 < x ∧ x < 0.760729873449 ∧ ev P x = 0 ∧ SmallPolygon 12 x
+```
+
+Here `P` is the degree-526 polynomial, `ev P x` is its value at `x`, and `SmallPolygon n a` says
+there is a strictly convex polygon with `n` corners, no two more than 1 apart, whose area (by the
+shoelace formula) is `a`. The same theorem is proved for 6, 8 and 10 sides (`small_6`, `small_8`,
+`small_10`). The proofs use only Lean's three standard axioms.
+
+How the proof works: msolve's output gives every corner as a fraction of polynomials in the area.
+Lean checks the equalities (pairs of corners exactly 1 apart, and area = x) as polynomial identities
+modulo `P`, and the strict inequalities (convexity, all other distances below 1) with fractions that
+bracket each value. `lean/gen_polygon.py` writes the Lean file and repeats every check in Python
+first.
+
+What the Lean theorems do **not** say:
+
+- that no small polygon has a larger area (optimality rests on the papers cited above);
+- that `P` is irreducible, or that it has only one root in the stated interval (`irreducible.py`
+  and `real_roots.py` check these outside Lean);
+- anything about 14 sides: that case is not in Lean, because its data would make a file of
+  roughly 100 MB.
+
+```
+cd lean
+lake exe cache get      # download the prebuilt Mathlib
+lake build              # about 2 minutes for each of the small cases; about 6 minutes for 12 sides
+```
 
 ## Run it
 
@@ -73,6 +106,7 @@ msolve -f h5.ms -o h5.out -P 2 -t 4           # about 4 seconds (14 sides: h = 6
 .venv/bin/python irreducible.py 12
 .venv/bin/python real_roots.py 12
 .venv/bin/python check_modp.py 12 1073741789 998244353 754974721
+.venv/bin/python lean/gen_polygon.py 12    # writes lean/LittlePolygons/Exact12.lean
 ```
 
 ## The equations

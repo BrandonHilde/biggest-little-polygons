@@ -4,3 +4,4 @@ __pycache__/
 *.out
 *.log
 *.ms
+lean/.lake/
