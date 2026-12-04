@@ -1,0 +1,8 @@
+h=8 sides=18
+paths tracked: 65536   finite solutions: 18884   nonsingular: 18884   singular: 0   at infinity: 45267   failed: 1385   real: 816   seconds: 89.3
+certified solutions: 18884   distinct certified: 18884   distinct certified real: 816   seconds: 8.0
+  peak memory 1515 MB
+h=9 sides=20
+paths tracked: 262144   finite solutions: 60846   nonsingular: 60846   singular: 0   at infinity: 197846   failed: 3452   real: 1704   seconds: 354.1
+certified solutions: 60846   distinct certified: 60846   distinct certified real: 1704   seconds: 9.3
+  peak memory 1959 MB

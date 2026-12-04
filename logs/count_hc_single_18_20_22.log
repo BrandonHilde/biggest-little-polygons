@@ -1,0 +1,12 @@
+h=8 sides=18 seed=7
+paths tracked: 65536   finite solutions: 18884   nonsingular: 18884   singular: 0   at infinity: 45918   failed: 734   real: 816   seconds: 103.5
+certified solutions: 18884   distinct certified: 18884   distinct certified real: 816   seconds: 8.3
+  peak memory 1479 MB
+h=9 sides=20 seed=7
+paths tracked: 262144   finite solutions: 60845   nonsingular: 60845   singular: 0   at infinity: 197928   failed: 3371   real: 1704   seconds: 378.9
+certified solutions: 60845   distinct certified: 60845   distinct certified real: 1704   seconds: 9.4
+  peak memory 1906 MB
+h=10 sides=22 seed=1
+paths tracked: 1048576   finite solutions: 194482   nonsingular: 194482   singular: 0   at infinity: 833679   failed: 20415   real: 3694   seconds: 2240.3
+certified solutions: 194482   distinct certified: 194482   distinct certified real: 3694   seconds: 15.7
+  peak memory 2856 MB

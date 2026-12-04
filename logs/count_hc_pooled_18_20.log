@@ -1,0 +1,11 @@
+== h=9 pooled
+seed 20261203: finite 60845, failed 3306, real 1704; pooled distinct certified so far: 60845, distinct certified real: 1704  (349.9 s)
+seed 7: finite 60845, failed 3371, real 1704; pooled distinct certified so far: 60845, distinct certified real: 1704  (344.5 s)
+seed 11: finite 60846, failed 3151, real 1704; pooled distinct certified so far: 60846, distinct certified real: 1704  (348.7 s)
+seed 13: finite 60845, failed 2945, real 1704; pooled distinct certified so far: 60846, distinct certified real: 1704  (364.2 s)
+RESULT lower bound on the number of solutions: 60846
+== h=8 pooled
+seed 20261203: finite 18884, failed 1219, real 816; pooled distinct certified so far: 18884, distinct certified real: 816  (121.7 s)
+seed 7: finite 18884, failed 734, real 816; pooled distinct certified so far: 18884, distinct certified real: 816  (76.0 s)
+seed 11: finite 18884, failed 921, real 816; pooled distinct certified so far: 18884, distinct certified real: 816  (66.5 s)
+RESULT lower bound on the number of solutions: 18884
