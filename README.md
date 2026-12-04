@@ -51,6 +51,54 @@ shape with generic coefficients: 2^h (2^h − 1) solutions for n = 2h + 2 sides,
 found no formula for the six degrees: none among sums of up to four standard sequences (powers,
 binomial, central trinomial and Motzkin numbers), and no short recurrence.
 
+## Beyond 16 sides: counting the solutions numerically
+
+**A local form of the equations.** Trela's preprint shows that the critical equations have a conserved
+"momentum". Writing the corners of the cycle of unit diagonals as v_0, …, v_2h (v_0 on the mirror line)
+in coordinates where that momentum is zero, the equations become short and local (`count_local.py`):
+
+    |v_{i+1} − v_i|² = 1
+    (v_{i−1} + v_i + v_{i+1} + v_{i+2}) · (v_{i+1} − v_i) = 0            for diagonals not touching v_0
+    (v_{−1} + v_0 + v_1 + v_2) · (v_1 − v_0) = −(1 − t)(1 + 2t),  t = y_1 − y_0
+
+`local_test.py` checks these on the known optimal polygons (residuals below 10⁻⁶⁰), and the Gröbner
+count of this system gives 10, 42, 152, 526, 1762 again. It is no cheaper for a Gröbner basis, but it
+suits numerical path tracking.
+
+**Path tracking.** `count_hc.jl` solves the local system with HomotopyContinuation.jl (polyhedral
+homotopy, 4^h paths) and certifies every solution found with interval arithmetic. For 6 to 16 sides
+it returns exactly the known degrees, and its counts of real solutions for 12 and 14 sides (78 and
+172) agree with the real roots of our polynomials. 16 sides takes 36 seconds.
+
+| sides | solutions of the critical equations | of which real | how obtained |
+|---|---|---|---|
+| 4 | 2 | | Gröbner basis |
+| 6 | 10 | 6 | Gröbner basis and path tracking |
+| 8 | 42 | 14 | Gröbner basis and path tracking |
+| 10 | 152 | 34 | Gröbner basis and path tracking |
+| 12 | 526 | 78 | Gröbner basis and path tracking |
+| 14 | 1762 | 172 | Gröbner basis and path tracking |
+| 16 | 5806 | 370 | Gröbner basis and path tracking |
+| **18** | **18,884** | 816 | path tracking, five runs, all 18,884 |
+| **20** | **at least 60,846** | 1704 | path tracking, pooled over four runs |
+| **22** | **at least 194,482** | 3694 | path tracking, one run |
+
+What the last three rows mean, and do not mean:
+
+- Each counted solution is certified and distinct, so each number is a proved **lower bound** for the
+  number of solutions. It is not a proved exact count: a path can fail, and for 20 sides three of
+  four runs found 60,845 and one found 60,846. `count_hc_union.jl` pools several runs for that reason.
+  The 22-sided number comes from a single run in which 2% of the paths failed, so it may be low.
+- They count solutions of the critical equations. That this equals the degree of the area's polynomial
+  is proved only up to 16 sides, where the polynomial or its factor pattern was computed.
+- With these terms there is still no formula: no recurrence with constant coefficients up to order 4,
+  none with polynomial coefficients of order 1 or 2 and low degree, and no combination of up to four
+  sequences from a library of 67 (powers, binomial and trinomial coefficients with polynomial factors).
+  The ratio of consecutive terms falls steadily (4.2, 3.62, 3.46, 3.35, 3.30, 3.25, 3.22, 3.20) and
+  appears to tend to 3.
+
+Logs are in `logs/`.
+
 ## What the statement rests on
 
 - **The shape of the best polygon.** Foster and Szabó (2007) proved that in a best small n-gon with
@@ -129,6 +177,8 @@ msolve -f h5.ms -o h5.out -P 2 -t 4           # about 4 seconds (14 sides: h = 6
 .venv/bin/python check_modp.py 12 1073741789 998244353 754974721
 .venv/bin/python lean/gen_polygon.py 12    # writes lean/LittlePolygons/Exact12.lean
 .venv/bin/python count_gen.py 6 c6.ms 1073741789 && msolve -f c6.ms -g 1 -t 4 -o c6.gb && .venv/bin/python count_std.py c6.gb   # 1762
+.venv/bin/python count_hc_gen.py 8 hc8.jl && julia -t 6 count_hc.jl hc8.jl           # 18 sides: 18884 (needs Julia with HomotopyContinuation.jl)
+julia -t 6 count_hc_union.jl hc8.jl 1 2 3                                          # the same, pooled over three runs
 ```
 
 ## The equations
