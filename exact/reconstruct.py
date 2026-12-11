@@ -9,7 +9,7 @@ into a fixed-point integer M_k ~ c_k 2^B; D is grown with continued fractions un
 integer for every k; the report gives the largest distance from an integer.
 """
 import sys
-sys.set_int_max_str_digits(0)
+if hasattr(sys, "set_int_max_str_digits"): sys.set_int_max_str_digits(0)
 import time
 from fractions import Fraction
 from math import gcd

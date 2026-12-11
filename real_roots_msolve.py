@@ -3,7 +3,7 @@
 Usage:  python real_roots_msolve.py n
 """
 import re, subprocess, sys, time
-sys.set_int_max_str_digits(0)          # the 16-sided coefficients have up to 8,048 digits
+if hasattr(sys, "set_int_max_str_digits"): sys.set_int_max_str_digits(0)   # coefficients of up to 8,048 digits (16 sides); older Pythons have no limit
 from fractions import Fraction
 
 n = int(sys.argv[1])

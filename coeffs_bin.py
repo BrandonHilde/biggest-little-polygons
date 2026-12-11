@@ -13,7 +13,7 @@ import hashlib
 import sys
 from pathlib import Path
 
-sys.set_int_max_str_digits(0)
+if hasattr(sys, "set_int_max_str_digits"): sys.set_int_max_str_digits(0)
 MAGIC = b"POLYCOEF2\n"
 
 

@@ -1,7 +1,7 @@
 # Solve the local critical-point system and write every certified distinct solution to a text file.
 # usage: julia -t N exact/hc_dump.jl system_file.jl out.txt seed1 [seed2 ...]
 using HomotopyContinuation
-include(ARGS[1])
+include(abspath(ARGS[1]))          # include() would otherwise look next to this script
 pool = Vector{Vector{ComplexF64}}()
 for s in ARGS[3:end]
     t0 = time()

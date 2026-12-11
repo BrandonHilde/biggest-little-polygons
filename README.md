@@ -12,8 +12,8 @@ coefficients.
 | 10     | 0.74913734587783027062…     | 152                      | 146 digits          | Hurst, 2025                        |
 | **12** | **0.76072987344879621517…** | **526**                  | 587 digits          | **this repository**                |
 | **14** | **0.76753101112075220295…** | **1762**                 | 2,226 digits        | **this repository**                |
-| **16** | **0.77186132198057087157…** | **5806**                 | 8,048 digits        | **this repository** (see `exact/`) |
-| **18** | **0.77478816507449425709…** | **18884**                | 28,314 digits       | **this repository** (see `exact/`) |
+| **16** | **0.77186132198057087157…** | **5806**                 | 8,048 digits        | **shankarsivarajan** (pull request, see `exact/`) |
+| **18** | **0.77478816507449425709…** | **18884**                | 28,314 digits       | **shankarsivarajan** (pull request, see `exact/`) |
 
 The polynomials are in `area6.txt`, `area8.txt`, `area10.txt`, `area12.txt`, `area14.txt` and `area16.txt`: one
 coefficient per line, constant term first. `area12_digits.txt`, `area14_digits.txt` and
@@ -33,6 +33,10 @@ polynomial in OEIS entry A383173.
 The rows for 12, 14 and 16 sides are, as far as I could find on 3 December 2026, not in the literature.
 MathWorld's table (updated 2 December 2026) stops at 10 sides, the OEIS has no entry for the digits
 of the 12-sided area, and the papers I found give these areas only as decimals.
+
+The 16- and 18-sided polynomials were contributed by GitHub user shankarsivarajan on 11 December 2026
+(pull requests #1 and #2), who rebuilt them from numerical roots on a larger machine; this repository
+had only the degree 5806 and the count 18,884. The literature search above was not repeated for 18 sides.
 
 **Statement for 12 sides.** The area 0.760729873448796215170014472741962403644…
 is a root of the polynomial in `area12.txt`. That polynomial is irreducible, so the area is an
@@ -197,8 +201,22 @@ Checks for 18 sides:
 | Real roots                                                                                                          | 816 real certified solutions from path tracking; an exact isolation with msolve ran out of memory |
 | Elimination modulo a prime                                                                                          | not done (about 24 GB)                                                                            |
 
-For 16 and 18 sides the coefficients exceed Python's default limit of 4,300 digits for reading integers;
-`check_modp.py` and `real_roots_msolve.py` lift that limit with `sys.set_int_max_str_digits(0)`.
+For 16 and 18 sides the coefficients exceed the limit of 4,300 digits that newer Pythons put on reading
+integers; the scripts lift it with `sys.set_int_max_str_digits(0)` where that function exists.
+
+**Checks repeated by the maintainer before merging the two contributions** (11 December 2026, on a
+separate machine; scripts in `checks/`, each takes the repository folder as its first argument):
+
+| check | result |
+| --- | --- |
+| `area16.txt` against the four msolve eliminants computed here on 3 December for `degree_modp.py` | agrees coefficient for coefficient, up to scale, modulo 1073741789, 998244353, 469762049 and 754974721 |
+| the contributed method run from scratch on 14 sides (`exact/README.md`) | returns `area14.txt` exactly |
+| every line of `exact/sols16.txt` and `exact/sols18.txt` in the equations of `count_local.py` (`checks/all_solutions.py`) | 5806 and 18,884 distinct solutions, 370 and 816 real, residuals below 10⁻¹⁴ |
+| the real critical points near the optimum, rebuilt in the angle variables of `system.py` (`checks/real_points.py`) | 16 sides: 0.773262 has corners 1.947 apart; 18 sides: nothing between the optimum and the regular 19-gon |
+| eight randomly chosen solutions and the optimum, refined separately to 1,500 digits (`checks/check_poly.py`) | both polynomials vanish at all of them to that precision; the optimum agrees with the 1,000 published digits |
+| factor degrees of the 18-sided polynomial modulo six primes (`checks/factor_packed.py`) | only 0 and 18884 remain possible |
+
+None of this replaces the missing exact check for 18 sides (an elimination modulo a prime, about 24 GB).
 
 The same scripts give the published degrees 10, 42 and 152 for 6, 8 and 10 sides.
 
