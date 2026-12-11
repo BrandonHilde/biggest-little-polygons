@@ -3,6 +3,7 @@
 Usage:  python check_modp.py n prime [prime ...]
 """
 import ast, subprocess, sys
+sys.set_int_max_str_digits(0)          # the 16-sided coefficients have up to 8,048 digits
 import sympy as sp
 from system import build
 
