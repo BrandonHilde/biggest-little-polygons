@@ -5,18 +5,24 @@ n, which small n-gon has the largest area? For odd n the regular polygon wins. F
 not, and the best area is an awkward algebraic number: a root of a polynomial with whole-number
 coefficients.
 
-| sides | best area | degree of its polynomial | largest coefficient | exact value first given by |
-|---|---|---|---|---|
-| 6 | 0.67498144293010470368… | 10 | 6 digits | Graham, 1975 |
-| 8 | 0.72686848275162676683… | 42 | 32 digits | Audet, Hansen and Svrtan, 2021 |
-| 10 | 0.74913734587783027062… | 152 | 146 digits | Hurst, 2025 |
-| **12** | **0.76072987344879621517…** | **526** | 587 digits | **this repository** |
-| **14** | **0.76753101112075220295…** | **1762** | 2,226 digits | **this repository** |
-| **16** | **0.77186132198057087157…** | **5806** | 8,048 digits | **this repository** (see `exact/`) |
+| sides  | best area                   | degree of its polynomial | largest coefficient | exact value first given by         |
+| ------ | --------------------------- | ------------------------ | ------------------- | ---------------------------------- |
+| 6      | 0.67498144293010470368…     | 10                       | 6 digits            | Graham, 1975                       |
+| 8      | 0.72686848275162676683…     | 42                       | 32 digits           | Audet, Hansen and Svrtan, 2021     |
+| 10     | 0.74913734587783027062…     | 152                      | 146 digits          | Hurst, 2025                        |
+| **12** | **0.76072987344879621517…** | **526**                  | 587 digits          | **this repository**                |
+| **14** | **0.76753101112075220295…** | **1762**                 | 2,226 digits        | **this repository**                |
+| **16** | **0.77186132198057087157…** | **5806**                 | 8,048 digits        | **this repository** (see `exact/`) |
+| **18** | **0.77478816507449425709…** | **18884**                | 28,314 digits       | **this repository** (see `exact/`) |
 
 The polynomials are in `area6.txt`, `area8.txt`, `area10.txt`, `area12.txt`, `area14.txt` and `area16.txt`: one
 coefficient per line, constant term first. `area12_digits.txt`, `area14_digits.txt` and
-`area16_digits.txt` give the new areas to 1,000 decimal places.
+`area16_digits.txt` and `area18_digits.txt` give the new areas to 1,000 decimal places.
+
+The 18-sided polynomial is too large for a text file on GitHub (463 MB), so it is stored in binary in
+`area18.bin.part1` and `area18.bin.part2` (162 MB together). `python coeffs_bin.py unpack area18.bin area18.txt`
+rebuilds the text file in the same format as the others, in about 45 seconds; its SHA-256 is
+`af4b495a6460c6b3a8977196b3210ef4ff1fa46fed6fda47ae12872f5b804fcc`.
 
 ## What is new and what is not
 
@@ -44,6 +50,15 @@ need about a thousand primes at 11 minutes each, so the polynomial was instead r
 numerical solutions (see "How the 16-sided polynomial was computed" below, and `exact/` for the
 scripts) and checked against msolve modulo two primes. Unlike 12 and 14 sides, the regular-17-gon bound does not isolate the root: a second
 real root, 0.773262, lies below it and is ruled out because its critical point is not a small polygon.
+
+**Statement for 18 sides.** The area 0.774788165074494257094912747818149462866… is a root of the
+polynomial in `area18.bin.part1` and `.part2`, which is irreducible of degree 18884 (coefficients up to 28,314
+digits). It was computed in the same way as the 16-sided one, from all 18,884 certified numerical
+solutions refined to 60,000 digits. An msolve elimination modulo a prime would need about 24 GB, more
+than the machine used here, so unlike 16 sides there is no modular cross-check; the evidence is the
+integrality of the rebuilt coefficients (within 10⁻³¹⁶⁸⁹), irreducibility, and the optimum computed
+separately being a root. The regular-19-gon bound isolates the root again: the only real critical point
+with area between 0.774788 and the regular 19-gon (0.776456) is the optimum.
 
 **The degrees by a second method.** `count_gen.py` writes the same equations without the area, and
 `count_std.py` counts their solutions from the leading terms of a Gröbner basis modulo one prime
@@ -74,27 +89,28 @@ homotopy, 4^h paths) and certifies every solution found with interval arithmetic
 it returns exactly the known degrees, and its counts of real solutions for 12 and 14 sides (78 and
 172) agree with the real roots of our polynomials. 16 sides takes 36 seconds.
 
-| sides | solutions of the critical equations | of which real | how obtained |
-|---|---|---|---|
-| 4 | 2 | | Gröbner basis |
-| 6 | 10 | 6 | Gröbner basis and path tracking |
-| 8 | 42 | 14 | Gröbner basis and path tracking |
-| 10 | 152 | 34 | Gröbner basis and path tracking |
-| 12 | 526 | 78 | Gröbner basis and path tracking |
-| 14 | 1762 | 172 | Gröbner basis and path tracking |
-| 16 | 5806 | 370 | Gröbner basis and path tracking |
-| **18** | **18,884** | 816 | path tracking, five runs, all 18,884 |
-| **20** | **at least 60,846** | 1704 | path tracking, pooled over four runs |
-| **22** | **at least 194,482** | 3694 | path tracking, one run |
+| sides  | solutions of the critical equations | of which real | how obtained                                                                            |
+| ------ | ----------------------------------- | ------------- | --------------------------------------------------------------------------------------- |
+| 4      | 2                                   |               | Gröbner basis                                                                           |
+| 6      | 10                                  | 6             | Gröbner basis and path tracking                                                         |
+| 8      | 42                                  | 14            | Gröbner basis and path tracking                                                         |
+| 10     | 152                                 | 34            | Gröbner basis and path tracking                                                         |
+| 12     | 526                                 | 78            | Gröbner basis and path tracking                                                         |
+| 14     | 1762                                | 172           | Gröbner basis and path tracking                                                         |
+| 16     | 5806                                | 370           | Gröbner basis and path tracking                                                         |
+| **18** | **18,884**                          | 816           | path tracking, five runs, all 18,884; equal to the degree of the irreducible polynomial |
+| **20** | **at least 60,846**                 | 1704          | path tracking, pooled over four runs                                                    |
+| **22** | **at least 194,482**                | 3694          | path tracking, one run                                                                  |
 
-What the last three rows mean, and do not mean:
+What the last two rows mean, and do not mean (the 18-sided count is confirmed by the degree of its polynomial):
 
 - Each counted solution is certified and distinct, so each number is a proved **lower bound** for the
   number of solutions. It is not a proved exact count: a path can fail, and for 20 sides three of
   four runs found 60,845 and one found 60,846. `count_hc_union.jl` pools several runs for that reason.
   The 22-sided number comes from a single run in which 2% of the paths failed, so it may be low.
 - They count solutions of the critical equations. That this equals the degree of the area's polynomial
-  is proved only up to 16 sides, where the polynomial or its factor pattern was computed.
+  is proved up to 16 sides, where the polynomial or its factor pattern was computed, and holds for 18
+  sides as far as the reconstructed polynomial is trusted.
 - With these terms there is still no formula: no recurrence with constant coefficients up to order 4,
   none with polynomial coefficients of order 1 or 2 and low degree, and no combination of up to four
   sequences from a library of 67 (powers, binomial and trinomial coefficients with polynomial factors).
@@ -125,7 +141,7 @@ Logs are in `logs/`.
   solutions, equal to the degree), so no other small polygon has a critical area in that range. The
   same check shows the 14-sided root at 0.77424 also belongs to a configuration with corners 1.92 apart.
 
-## How the 16-sided polynomial was computed
+## How the 16- and 18-sided polynomials were computed
 
 The polynomial in `area16.txt` was not obtained by a rational elimination. Instead:
 
@@ -145,27 +161,43 @@ coefficients for 10, 12 and 14 sides are 2^277 · 3^18, 2^1063 · 3^110 · 5^7 a
 
 The same procedure, run on 14 sides at 6,000 digits, returns `area14.txt` coefficient for coefficient.
 
+For 18 sides the same three steps were run on the 18,884 solutions (816 real) at 60,000 digits: 2
+minutes of path tracking, 77 minutes of refinement on 28 cores and 20 minutes of reconstruction. Every
+coefficient times the denominator lies within 10⁻³¹⁶⁸⁹ of an integer. The coefficients have up to 28,314
+digits; the leading coefficient is 2^47546 · 3^8358 · 5^863 · 7^72 · 13^24 · 17^6 · 37^6 · 41^4 (19,015 digits).
+
 The scripts are in `exact/` (`hc_dump.jl`, `refine.py`, `reconstruct.py`, plus `modp16.py` for the
 modular check and `feasible.py` for the real critical points), with the commands in `exact/README.md`.
-`exact/sols16.txt` holds the 5806 certified solutions, so the reconstruction can be repeated without Julia.
+`exact/sols16.txt` and `exact/sols18.txt` hold the certified solutions, so the reconstructions can be repeated
+without Julia.
 
 The reconstruction is not a proof in the sense of the Lean files. The coefficients are recovered by
 rounding numbers known to 10⁻¹¹⁹⁵⁵, and two exact computations modulo primes confirm them; a full
 rational elimination does not. The statement also assumes, as for 12 and 14 sides, that the solutions
 of the critical equations are in bijection with the roots of the area's polynomial. For 16 sides,
-both have 5806 elements.
+both have 5806 elements, and for 18 sides 18,884.
 
 ## Checks made
 
-| check | script | 12 sides | 14 sides | 16 sides |
-|---|---|---|---|---|
-| The optimum, found separately by Newton's method, is a root | `check_root.py` | agrees to 1,761 digits | agrees to 6,624 digits | agrees to 1,000 digits (`optimum.py` at 1,100 digits) |
-| Exact sign change across an interval around the area | `check_root.py` | yes (width 10⁻⁴⁰) | yes (width 10⁻⁴⁰) | yes (width 10⁻¹⁰⁰⁰) |
-| The polynomial does not factor | `irreducible.py` | one factor of degree 526 | one factor of degree 1762 | factor degrees modulo 1073741789, 998244353, 754974721 leave only 0 and 5806 possible; content 1 |
-| The same elimination redone modulo single primes | `check_modp.py` | agrees for 3 primes | agrees for 2 primes | agrees for 1073741789 and 998244353 (8 and 4.5 min, 2.2 GB each) |
-| Real roots | `real_roots_msolve.py` | 78 real roots, one between 0.75 and 1 | 172 real roots, one between 0.7675 and 0.7711 (the regular 15-gon) | 370 real roots (equal to the real certified solutions); two between 0.7718 and 0.7742 (the regular 17-gon), see "Why this root, 16 sides" |
+| check                                                       | script                 | 12 sides                              | 14 sides                                                           | 16 sides                                                                                                                                  |
+| ----------------------------------------------------------- | ---------------------- | ------------------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| The optimum, found separately by Newton's method, is a root | `check_root.py`        | agrees to 1,761 digits                | agrees to 6,624 digits                                             | agrees to 1,000 digits (`optimum.py` at 1,100 digits)                                                                                     |
+| Exact sign change across an interval around the area        | `check_root.py`        | yes (width 10⁻⁴⁰)                     | yes (width 10⁻⁴⁰)                                                  | yes (width 10⁻¹⁰⁰⁰)                                                                                                                       |
+| The polynomial does not factor                              | `irreducible.py`       | one factor of degree 526              | one factor of degree 1762                                          | factor degrees modulo 1073741789, 998244353, 754974721 leave only 0 and 5806 possible; content 1                                          |
+| The same elimination redone modulo single primes            | `check_modp.py`        | agrees for 3 primes                   | agrees for 2 primes                                                | agrees for 1073741789 and 998244353 (8 and 4.5 min, 2.2 GB each)                                                                          |
+| Real roots                                                  | `real_roots_msolve.py` | 78 real roots, one between 0.75 and 1 | 172 real roots, one between 0.7675 and 0.7711 (the regular 15-gon) | 370 real roots (equal to the real certified solutions); two between 0.7718 and 0.7742 (the regular 17-gon), see "Why this root, 16 sides" |
 
-For 16 sides the coefficients exceed Python's default limit of 4,300 digits for reading integers;
+Checks for 18 sides:
+
+| check                                                                                                               | result                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| The optimum, computed separately by Newton's method on the angle form (`optimum.py` from `numeric.py 8`), is a root | exact sign change across an interval of width 10⁻¹⁰⁰⁰; the 1,000 digits agree                     |
+| The polynomial does not factor                                                                                      | factor degrees modulo 1073741789, 998244353, 754974721 leave only 0 and 18884 possible; content 1 |
+| Integrality of the rebuilt coefficients                                                                             | every coefficient times the denominator within 10⁻³¹⁶⁸⁹ of an integer                             |
+| Real roots                                                                                                          | 816 real certified solutions from path tracking; an exact isolation with msolve ran out of memory |
+| Elimination modulo a prime                                                                                          | not done (about 24 GB)                                                                            |
+
+For 16 and 18 sides the coefficients exceed Python's default limit of 4,300 digits for reading integers;
 `check_modp.py` and `real_roots_msolve.py` lift that limit with `sys.set_int_max_str_digits(0)`.
 
 The same scripts give the published degrees 10, 42 and 152 for 6, 8 and 10 sides.
