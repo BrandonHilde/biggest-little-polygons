@@ -50,6 +50,34 @@ python exact/reconstruct.py areas14.txt 6000 poly14.txt area14.txt       # print
 | the optimum, computed separately by Newton's method on the angle form (`../optimum.py`), is a root | exact sign change across an interval of width 10^-1000 at the 1,000 digits in `../area16_digits.txt` |
 | real roots (`real_roots_msolve.py 16`, 172 s) | 370, matching the 370 real certified solutions; two between 0.7718 and 0.7742 |
 
+## 18 sides
+
+The same pipeline gives `../area18.bin.part1` and `.part2` (unpack with `python coeffs_bin.py unpack area18.bin
+area18.txt`): degree 18884, coefficients up to 28,314 digits, leading coefficient
+2^47546 · 3^8358 · 5^863 · 7^72 · 13^24 · 17^6 · 37^6 · 41^4 (19,015 digits).
+
+```
+python count_hc_gen.py 8 exact/hc8.jl
+julia -t 24 exact/hc_dump.jl exact/hc8.jl exact/sols18.txt 1 2        # 2 minutes; sols18.txt is included
+python exact/refine.py 8 exact/sols18.txt 60000 areas18.txt 28        # 77 minutes on 28 cores; writes 2.3 GB
+python exact/reconstruct.py areas18.txt 60000 area18.txt              # 20 minutes, about 4 GB of memory
+```
+
+| check | result |
+|---|---|
+| path tracking | two runs, each 18,884 distinct certified solutions (816 real), as in the five earlier runs (`hc18.log`) |
+| refinement | residuals below 10^-60168 |
+| integrality | every coefficient times the denominator within 10^-31689 of an integer |
+| irreducible | factor degrees modulo 1073741789, 998244353, 754974721 leave only 0 and 18884 |
+| the optimum is a root | `numeric.py 8` then `optimum.py` at 1,100 digits (start angles from SLSQP): exact sign change across 10^-1000; the 1,000 digits agree with `../area18_digits.txt` |
+| which root | `feasible.py 8 exact/sols18.txt 0.77 0.80`: the only real critical point between 0.774788 and the regular 19-gon (0.776456) is the optimum |
+| real roots (`real_roots_msolve.py 18`) | 816 real certified solutions from path tracking; an exact isolation with msolve ran out of memory |
+| elimination modulo a prime | not done: msolve would need about 24 GB |
+
+Precision: the denominator search by continued fractions needs about twice the digits of the leading
+coefficient plus the excess of the largest coefficient over it (here about 2 × 19,015 + 9,300), hence 60,000.
+`refine.py` makes two Newton steps at the final precision; with one, the residuals stop at about 10^-45000.
+
 ## Which root: the regular-17-gon bound is not enough for 16 sides
 
 For 12 and 14 sides the README picks the root as the only real one between the polygon found and the
