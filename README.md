@@ -10,10 +10,10 @@ coefficients.
 | 6      | 0.67498144293010470368…     | 10                       | 6 digits            | Graham, 1975                       |
 | 8      | 0.72686848275162676683…     | 42                       | 32 digits           | Audet, Hansen and Svrtan, 2021     |
 | 10     | 0.74913734587783027062…     | 152                      | 146 digits          | Hurst, 2025                        |
-| **12** | **0.76072987344879621517…** | **526**                  | 587 digits          | **this repository**                |
+| **12** | **0.76072987344879621517…** | **526**                  | 587 digits          | **this repository** ([OEIS A403175](https://oeis.org/A403175)) |
 | **14** | **0.76753101112075220295…** | **1762**                 | 2,226 digits        | **this repository**                |
-| **16** | **0.77186132198057087157…** | **5806**                 | 8,048 digits        | **shankarsivarajan** (pull request, see `exact/`) |
-| **18** | **0.77478816507449425709…** | **18884**                | 28,314 digits       | **shankarsivarajan** (pull request, see `exact/`) |
+| **16** | **0.77186132198057087157…** | **5806**                 | 8,048 digits        | **[shankarsivarajan](https://github.com/shankarsivarajan)** ([pull request 1](https://github.com/BrandonHilde/biggest-little-polygons/pull/1), see `exact/`) |
+| **18** | **0.77478816507449425709…** | **18884**                | 28,314 digits       | **[shankarsivarajan](https://github.com/shankarsivarajan)** ([pull request 2](https://github.com/BrandonHilde/biggest-little-polygons/pull/2), see `exact/`) |
 
 The polynomials are in `area6.txt`, `area8.txt`, `area10.txt`, `area12.txt`, `area14.txt` and `area16.txt`: one
 coefficient per line, constant term first. `area12_digits.txt`, `area14_digits.txt` and
@@ -34,8 +34,11 @@ The rows for 12, 14 and 16 sides are, as far as I could find on 3 December 2026,
 MathWorld's table (updated 2 December 2026) stops at 10 sides, the OEIS has no entry for the digits
 of the 12-sided area, and the papers I found give these areas only as decimals.
 
-The 16- and 18-sided polynomials were contributed by GitHub user shankarsivarajan on 11 December 2026
-(pull requests #1 and #2), who rebuilt them from numerical roots on a larger machine; this repository
+Since then the digits of the 12-sided area have been entered in the OEIS as
+[A403175](https://oeis.org/A403175), approved on 11 December 2026, which links back to this repository.
+
+The 16- and 18-sided polynomials were contributed by GitHub user [shankarsivarajan](https://github.com/shankarsivarajan) on 11 December 2026
+(pull requests [#1](https://github.com/BrandonHilde/biggest-little-polygons/pull/1) and [#2](https://github.com/BrandonHilde/biggest-little-polygons/pull/2)), who rebuilt them from numerical roots on a larger machine; this repository
 had only the degree 5806 and the count 18,884. The literature search above was not repeated for 18 sides.
 
 **Statement for 12 sides.** The area 0.760729873448796215170014472741962403644…
